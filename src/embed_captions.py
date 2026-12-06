@@ -79,7 +79,7 @@ def main():
     for start in range(0, len(all_chunks), BATCH_SIZE):
         batch = all_chunks[start:start + BATCH_SIZE]
         # padding=True pads every chunk in the batch to the same length.
-        inputs = tokenizer(batch, padding=True, return_tensors="pt").to(device)
+        inputs = tokenizer(batch, padding=True, return_tensors="pt", truncation=True, max_length=MAX_TOKENS).to(device)
         with torch.no_grad():
             features = model.get_text_features(**inputs).pooler_output.cpu().numpy()
         batches.append(features)
