@@ -92,7 +92,7 @@ flowchart LR
     end
     I2I --> TOPK
     I2T --> TOPK
-    A --> S["Scoring<br/>accuracy · gap closed · McNemar"]
+    A --> S["Scoring<br/>accuracy, precision, recall"]
 ```
 
 _Figure 1. Overview of the system. PathVQA images and proxy captions form a train-only knowledge base indexed with PLIP and FAISS; for each question, MedGemma answers with no references, retrieved references (i2i or i2t), or the image's own caption (oracle)._
