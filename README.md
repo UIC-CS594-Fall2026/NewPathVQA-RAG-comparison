@@ -128,6 +128,8 @@ My system first prepare the data by loading the public `flaviagiammarino/path-vq
 
 where `qa_id` is the id of the QA pair, `image_id` is the hash value of images, `split` indicating which set does the QA pair belong to, `question` is the question, `answer` is the answer, and `qtype` indicating the question time, either yes/no or open question.
 
+**Note** I figured out that the validation set shares 1 image with the training set. That image and 6 associated QAs were removed.
+
 ## Building the caption: build_caption.py
 
 For each image, since PathVQA does not contain captions itself, I treat its QA pairs as the caption themselves. Each QA pair is concatenated and separated with a whitespace. If there are multiple QA pairs for an image, we concatenate and separate them by a newline character ("\n"). The captions are stored under `data/captions.jsonl`. For example,
@@ -322,3 +324,7 @@ Only the validation set was evaluated. For a more complete result, I need to run
 # Academic Integrity and LLM Usage
 
 Please see [this file](AI_usage.md)
+
+# Video Recording Demonstration
+
+Please see [this video](https://drive.google.com/file/d/1CRgsqprbmIl17Yrb0E9qt-chfzUKZ3Ru/view?usp=sharing)
